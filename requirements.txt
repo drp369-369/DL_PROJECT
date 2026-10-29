@@ -1,0 +1,33 @@
+# ==============================================================================
+# EcoLens AI — Python Dependencies
+# Expected Python Version: 3.10 (Recommended: 3.10.11; Compatible: 3.10 - 3.11)
+# Note: TensorFlow wheels on Windows have optimal stability on Python 3.10 - 3.11.
+# Exact pins will be finalized following cross-platform environment verification.
+# ==============================================================================
+
+# Core Deep Learning & Scientific Computing
+tensorflow>=2.11.0,<2.16.0; python_version < "3.12"
+tensorflow-intel>=2.11.0,<2.16.0; sys_platform == "win32" and python_version < "3.12"
+numpy>=1.23.0,<2.0.0
+scipy>=1.10.0
+scikit-learn>=1.2.0
+pandas>=1.5.0
+
+# Visualization & Reporting
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Web Application & Image Handling
+streamlit>=1.28.0
+pillow>=9.5.0
+
+# Utilities, Configuration & Network
+pyyaml>=6.0
+requests>=2.28.0
+tqdm>=4.65.0
+python-dotenv>=1.0.0
+
+# Testing & Code Quality
+pytest>=7.4.0
+pytest-cov>=4.1.0
+flake8>=6.0.0

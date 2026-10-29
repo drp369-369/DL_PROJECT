@@ -1,0 +1,87 @@
+# ==============================================================================
+# EcoLens AI — .gitignore
+# ==============================================================================
+
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Testing & Linting
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter Notebooks & Colab
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+
+# IDEs & OS Files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment Variables & Secrets (Never commit credentials)
+.env
+.env.*
+!.env.example
+
+# Datasets (Large binary media files kept out of version control)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/manifests/.gitkeep
+
+# Optional: keep data/splits if used for backward compatibility
+data/splits/*
+!data/splits/.gitkeep
+
+# Model Weights and Large Binary Artifacts
+artifacts/models/*
+!artifacts/models/.gitkeep
+saved_models/*
+!saved_models/.gitkeep
+
+# Experiment Results & Generated Benchmark Outputs
+results/figures/*
+!results/figures/.gitkeep
+results/metrics/*
+!results/metrics/.gitkeep
+results/benchmarks/*
+!results/benchmarks/.gitkeep
+reports/figures/*
+!reports/figures/.gitkeep
+
+# Temporary / Scratch Dirs
+scratch/
+tmp/
+logs/*
+!logs/.gitkeep

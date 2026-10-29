@@ -1,0 +1,156 @@
+# ==============================================================================
+# EcoLens AI — Central Configuration File
+# Course: CS3202 Deep Learning, Semester V
+# ==============================================================================
+
+project:
+  name: "EcoLens AI"
+  description: "Explainable Smart Waste Classification and Intelligent Recycling Assistant"
+  version: "0.1.0"
+  random_seed: 42
+  device_preference: "auto"  # "auto", "gpu", or "cpu"
+
+dataset:
+  name: "RealWaste"
+  uci_url: "https://archive.ics.uci.edu/dataset/908/realwaste"
+  download_url: "https://archive.ics.uci.edu/static/public/908/realwaste.zip"
+  fallback_name: "TrashNet"
+  
+  # Directory Paths (Relative to project root)
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  manifests_dir: "data/manifests"
+  splits_dir: "data/manifests"
+  
+  # Image Properties
+  image_size: [224, 224]
+  channels: 3
+  batch_size: 32
+  
+  # Split Ratios (Strict separation to prevent leakage)
+  split_ratios:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+    
+  # Canonical Class Mapping for RealWaste (9 classes)
+  # Strictly indexed 0 to 8 across all models, Grad-CAM, and Streamlit
+  classes:
+    - "Cardboard"
+    - "Food Organics"
+    - "Glass"
+    - "Metal"
+    - "Miscellaneous Trash"
+    - "Paper"
+    - "Plastic"
+    - "Textile Trash"
+    - "Vegetation"
+
+  # Recycling / Disposal Guidance Dictionary
+  disposal_guidance:
+    "Cardboard":
+      bin: "Recyclable (Blue / Paper & Cardboard Bin)"
+      action: "Flatten boxes to save space. Ensure free of grease, wax, and food contamination."
+      recyclable: true
+    "Food Organics":
+      bin: "Compost / Organic Waste (Green Bin)"
+      action: "Dispose in organic compost or food scraps bin. Remove plastic wrappers or labels."
+      recyclable: false
+      compostable: true
+    "Glass":
+      bin: "Recyclable (Glass Bin)"
+      action: "Rinse thoroughly to remove residue. Remove metal/plastic lids and recycle separately."
+      recyclable: true
+    "Metal":
+      bin: "Recyclable (Yellow / Metals Bin)"
+      action: "Empty and rinse beverage/food cans. Crush aluminum cans if permitted locally."
+      recyclable: true
+    "Miscellaneous Trash":
+      bin: "General Landfill Waste (Black / Red Bin)"
+      action: "Items that cannot be recycled or composted safely go into non-recyclable general waste."
+      recyclable: false
+    "Paper":
+      bin: "Recyclable (Blue / Paper Bin)"
+      action: "Keep clean and dry. Shredded paper and soiled napkins belong in compost or landfill."
+      recyclable: true
+    "Plastic":
+      bin: "Recyclable (Yellow / Plastics Bin)"
+      action: "Rinse bottles and containers. Check resin codes (#1 PET and #2 HDPE are widely accepted)."
+      recyclable: true
+    "Textile Trash":
+      bin: "Textile Donation or Specialized Recycling"
+      action: "Donate wearable clothing. Heavily damaged fabrics go to municipal textile drop-offs."
+      recyclable: true
+      special_handling: true
+    "Vegetation":
+      bin: "Yard Waste / Green Bin"
+      action: "Place garden cuttings and yard trimmings in yard waste for municipal composting."
+      recyclable: false
+      compostable: true
+
+models:
+  custom_cnn:
+    name: "Custom_CNN_EcoLens"
+    input_shape: [224, 224, 3]
+    num_classes: 9
+    conv_blocks:
+      - filters: 32
+        kernel_size: [3, 3]
+        pool_size: [2, 2]
+      - filters: 64
+        kernel_size: [3, 3]
+        pool_size: [2, 2]
+      - filters: 128
+        kernel_size: [3, 3]
+        pool_size: [2, 2]
+      - filters: 256
+        kernel_size: [3, 3]
+        pool_size: [2, 2]
+    dense_units: [256, 128]
+    dropout_rate: 0.4
+    learning_rate: 0.0005
+    epochs: 30
+    save_path: "artifacts/models/custom_cnn_best.keras"
+    last_conv_layer: "conv2d_last"
+
+  mobilenet_v2:
+    name: "MobileNetV2_Transfer"
+    input_shape: [224, 224, 3]
+    num_classes: 9
+    weights: "imagenet"
+    include_top: false
+    dense_units: [256]
+    dropout_rate: 0.3
+    # Two-stage training configuration
+    phase1:
+      epochs: 15
+      learning_rate: 0.001
+      freeze_backbone: true
+    phase2:
+      epochs: 15
+      learning_rate: 0.00005
+      unfreeze_from_layer: 100
+    save_path: "artifacts/models/mobilenetv2_best.keras"
+    last_conv_layer: "Conv_1"
+
+optimization:
+  tflite_fp32_path: "artifacts/models/mobilenetv2_fp32.tflite"
+  tflite_int8_path: "artifacts/models/mobilenetv2_dynamic_range.tflite"
+  quantization_method: "dynamic_range"
+
+evaluation:
+  metrics:
+    - "accuracy"
+    - "macro_precision"
+    - "macro_recall"
+    - "macro_f1"
+  confusion_matrix_path: "results/figures/confusion_matrix.png"
+  classification_report_path: "results/metrics/classification_report.csv"
+  benchmarks_path: "results/benchmarks/latency_benchmarks.json"
+  latency_benchmark_samples: 100
+
+streamlit:
+  app_title: "EcoLens AI — Smart Waste Classification"
+  theme: "light"
+  confidence_threshold: 0.50
+  top_k: 3
