@@ -65,6 +65,11 @@ data/splits/*
 !data/splits/.gitkeep
 
 # Model Weights and Large Binary Artifacts
+.keras/
+artifacts/.keras/
+*.keras
+*.h5
+*.tflite
 artifacts/models/*
 !artifacts/models/.gitkeep
 saved_models/*

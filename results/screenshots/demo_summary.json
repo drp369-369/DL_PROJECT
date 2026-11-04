@@ -1,0 +1,156 @@
+{
+  "Cardboard": {
+    "input_path": "data/raw/realwaste/realwaste-main/RealWaste/Cardboard/Cardboard_102.jpg",
+    "predicted_class": "Plastic",
+    "confidence": 0.5311,
+    "confidence_percentage": "53.1%",
+    "top_3": [
+      [
+        "Plastic",
+        "53.1%"
+      ],
+      [
+        "Vegetation",
+        "18.9%"
+      ],
+      [
+        "Miscellaneous Trash",
+        "15.0%"
+      ]
+    ],
+    "primary_bin": "Yellow / Commingled Recycling (Rigid Plastics #1, #2, #5)",
+    "preparation_steps": [
+      "Empty liquids and rinse out lingering sauces or oils.",
+      "Reattach clean screw-on plastic lids to bottles (if approved locally) or recycle separately.",
+      "Squash or flatten bottles to minimize bin volume and stop them from rolling off conveyers."
+    ],
+    "contamination_warnings": [
+      "Soft plastics (crinkly chip bags, plastic shopping bags, bubble wrap) must NOT enter yellow bins\u2014they tangle in sorting facility machinery.",
+      "Polystyrene / Styrofoam (#6) and mixed PVC packaging (#3) are generally excluded from curbside collections.",
+      "Black plastic items are often invisible to near-infrared (NIR) sorting sensors and may be rejected."
+    ]
+  },
+  "Plastic": {
+    "input_path": "data/raw/realwaste/realwaste-main/RealWaste/Plastic/Plastic_104.jpg",
+    "predicted_class": "Plastic",
+    "confidence": 0.943,
+    "confidence_percentage": "94.3%",
+    "top_3": [
+      [
+        "Plastic",
+        "94.3%"
+      ],
+      [
+        "Miscellaneous Trash",
+        "4.7%"
+      ],
+      [
+        "Metal",
+        "0.7%"
+      ]
+    ],
+    "primary_bin": "Yellow / Commingled Recycling (Rigid Plastics #1, #2, #5)",
+    "preparation_steps": [
+      "Empty liquids and rinse out lingering sauces or oils.",
+      "Reattach clean screw-on plastic lids to bottles (if approved locally) or recycle separately.",
+      "Squash or flatten bottles to minimize bin volume and stop them from rolling off conveyers."
+    ],
+    "contamination_warnings": [
+      "Soft plastics (crinkly chip bags, plastic shopping bags, bubble wrap) must NOT enter yellow bins\u2014they tangle in sorting facility machinery.",
+      "Polystyrene / Styrofoam (#6) and mixed PVC packaging (#3) are generally excluded from curbside collections.",
+      "Black plastic items are often invisible to near-infrared (NIR) sorting sensors and may be rejected."
+    ]
+  },
+  "Metal": {
+    "input_path": "data/raw/realwaste/realwaste-main/RealWaste/Metal/Metal_104.jpg",
+    "predicted_class": "Plastic",
+    "confidence": 0.5022,
+    "confidence_percentage": "50.2%",
+    "top_3": [
+      [
+        "Plastic",
+        "50.2%"
+      ],
+      [
+        "Metal",
+        "45.8%"
+      ],
+      [
+        "Glass",
+        "3.0%"
+      ]
+    ],
+    "primary_bin": "Yellow / Commingled Recycling (Rigid Plastics #1, #2, #5)",
+    "preparation_steps": [
+      "Empty liquids and rinse out lingering sauces or oils.",
+      "Reattach clean screw-on plastic lids to bottles (if approved locally) or recycle separately.",
+      "Squash or flatten bottles to minimize bin volume and stop them from rolling off conveyers."
+    ],
+    "contamination_warnings": [
+      "Soft plastics (crinkly chip bags, plastic shopping bags, bubble wrap) must NOT enter yellow bins\u2014they tangle in sorting facility machinery.",
+      "Polystyrene / Styrofoam (#6) and mixed PVC packaging (#3) are generally excluded from curbside collections.",
+      "Black plastic items are often invisible to near-infrared (NIR) sorting sensors and may be rejected."
+    ]
+  },
+  "Food_Organics": {
+    "input_path": "data/raw/realwaste/realwaste-main/RealWaste/Food Organics/Food Organics_10.jpg",
+    "predicted_class": "Miscellaneous Trash",
+    "confidence": 0.5092,
+    "confidence_percentage": "50.9%",
+    "top_3": [
+      [
+        "Miscellaneous Trash",
+        "50.9%"
+      ],
+      [
+        "Vegetation",
+        "16.4%"
+      ],
+      [
+        "Food Organics",
+        "13.2%"
+      ]
+    ],
+    "primary_bin": "Red / General Residual Waste (Landfill)",
+    "preparation_steps": [
+      "Ensure the item cannot be repaired, donated, or sorted into specialized stewardship programs.",
+      "Bag securely before placing into the general waste bin to prevent litter dispersal and windblown pollution.",
+      "Do not allow heavy liquids or hazardous chemicals into domestic bins."
+    ],
+    "contamination_warnings": [
+      "Never place hazardous chemicals, paint, engine oil, or e-waste in general trash.",
+      "Avoid placing recyclable cardboard or clean bottles in this bin whenever clean separation is feasible."
+    ]
+  },
+  "Vegetation": {
+    "input_path": "data/raw/realwaste/realwaste-main/RealWaste/Vegetation/Vegetation_100.jpg",
+    "predicted_class": "Vegetation",
+    "confidence": 0.9889,
+    "confidence_percentage": "98.9%",
+    "top_3": [
+      [
+        "Vegetation",
+        "98.9%"
+      ],
+      [
+        "Miscellaneous Trash",
+        "0.6%"
+      ],
+      [
+        "Plastic",
+        "0.3%"
+      ]
+    ],
+    "primary_bin": "Green Garden Organics / FOGO (or Home Mulching / Composting)",
+    "preparation_steps": [
+      "Trim branches and limbs to reasonable lengths (typically under 1 meter and 10 cm diameter).",
+      "Place loosely into the green bin\u2014never put garden waste inside plastic garbage bags.",
+      "Consider backyard composting or chipping woody branches into natural garden mulch."
+    ],
+    "contamination_warnings": [
+      "Do NOT include treated, varnished, or painted building timber (contains toxic copper chrome arsenate or chemical binders).",
+      "Exclude heavy soil, sod rolls, bricks, garden tools, and terracotta plant pots.",
+      "Noxious declared weeds with active seed heads may need careful disposal according to agricultural rules."
+    ]
+  }
+}
