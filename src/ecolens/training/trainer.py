@@ -94,6 +94,7 @@ class ModelTrainer:
         checkpoint_dir: Optional[Path] = None,
         results_dir: Optional[Path] = None,
         model_name: str = "custom_cnn",
+        architecture: str = "Custom_CNN_Baseline",
     ):
         self.model = model
         self.learning_rate = learning_rate
@@ -101,6 +102,7 @@ class ModelTrainer:
         self.results_dir = results_dir or RESULTS_METRICS_DIR
         self.figures_dir = RESULTS_FIGURES_DIR
         self.model_name = model_name
+        self.architecture = architecture
 
         self.checkpoint_dir.mkdir(parents=True, exist_ok=True)
         self.results_dir.mkdir(parents=True, exist_ok=True)
@@ -210,7 +212,7 @@ class ModelTrainer:
 
         metadata = {
             "model_name": self.model_name,
-            "architecture": "Custom_CNN_Baseline",
+            "architecture": self.architecture,
             "epochs_completed": len(history_dict.get("loss", [])),
             "training_duration_seconds": duration_sec,
             "best_epoch": best_epoch,

@@ -1,0 +1,65 @@
+{
+  "random_seed": 42,
+  "train_samples": 3327,
+  "val_samples": 712,
+  "test_samples": 713,
+  "train_percentage": 70.01,
+  "val_percentage": 14.98,
+  "test_percentage": 15.0,
+  "per_class_splits": {
+    "Cardboard": {
+      "train": 323,
+      "val": 69,
+      "test": 69,
+      "total": 461
+    },
+    "Food Organics": {
+      "train": 288,
+      "val": 62,
+      "test": 61,
+      "total": 411
+    },
+    "Glass": {
+      "train": 294,
+      "val": 63,
+      "test": 63,
+      "total": 420
+    },
+    "Metal": {
+      "train": 553,
+      "val": 118,
+      "test": 119,
+      "total": 790
+    },
+    "Miscellaneous Trash": {
+      "train": 346,
+      "val": 74,
+      "test": 75,
+      "total": 495
+    },
+    "Paper": {
+      "train": 350,
+      "val": 75,
+      "test": 75,
+      "total": 500
+    },
+    "Plastic": {
+      "train": 645,
+      "val": 138,
+      "test": 138,
+      "total": 921
+    },
+    "Textile Trash": {
+      "train": 223,
+      "val": 48,
+      "test": 47,
+      "total": 318
+    },
+    "Vegetation": {
+      "train": 305,
+      "val": 65,
+      "test": 66,
+      "total": 436
+    }
+  }
+}

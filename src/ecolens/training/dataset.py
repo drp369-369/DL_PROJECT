@@ -41,8 +41,19 @@ def load_and_preprocess_image(
     filepath: tf.Tensor,
     label: tf.Tensor,
     target_size: Tuple[int, int] = (224, 224),
+    preprocess_mode: str = "rescale",
 ) -> Tuple[tf.Tensor, tf.Tensor]:
-    """Read image bytes from disk, decode JPEG/PNG, resize, and scale to [0, 1]."""
+    """Read image bytes from disk, decode JPEG/PNG, resize, and scale appropriately.
+
+    Args:
+        filepath: Tensor string path to image file.
+        label: Class index tensor.
+        target_size: Desired (height, width) tuple.
+        preprocess_mode: Preprocessing strategy:
+            - "rescale": Scale pixels to [0.0, 1.0] (default, for Custom CNN).
+            - "mobilenet_v2": Scale pixels to [-1.0, 1.0] using tf.keras.applications.mobilenet_v2.preprocess_input.
+            - "raw": Keep pixel values in [0.0, 255.0] as float32.
+    """
     img_bytes = tf.io.read_file(filepath)
     # Decode image to 3 channels RGB
     img = tf.io.decode_image(img_bytes, channels=3, expand_animations=False)
@@ -50,8 +61,17 @@ def load_and_preprocess_image(
     img.set_shape([None, None, 3])
     # Resize to canonical resolution
     img = tf.image.resize(img, target_size, method="bilinear")
-    # Rescale pixels to [0.0, 1.0]
-    img = tf.cast(img, tf.float32) / 255.0
+    img = tf.cast(img, tf.float32)
+
+    if preprocess_mode == "rescale":
+        img = img / 255.0
+    elif preprocess_mode == "mobilenet_v2":
+        img = tf.keras.applications.mobilenet_v2.preprocess_input(img)
+    elif preprocess_mode == "raw":
+        pass
+    else:
+        raise ValueError(f"Unknown preprocess_mode: {preprocess_mode}. Expected 'rescale', 'mobilenet_v2', or 'raw'.")
+
     return img, label
 
 
@@ -63,6 +83,7 @@ def create_dataset_from_manifest(
     shuffle_buffer: int = 1000,
     seed: int = 42,
     base_dir: Optional[Path] = None,
+    preprocess_mode: str = "rescale",
 ) -> tf.data.Dataset:
     """Create a high-performance tf.data.Dataset from a CSV split manifest.
 
@@ -74,6 +95,7 @@ def create_dataset_from_manifest(
         shuffle_buffer: Number of records to buffer for shuffling.
         seed: Random seed for shuffling and augmentations.
         base_dir: Project root directory for relative filepath resolution.
+        preprocess_mode: Preprocessing convention ('rescale', 'mobilenet_v2', or 'raw').
 
     Returns:
         Batched, prefetched tf.data.Dataset instance.
@@ -110,7 +132,9 @@ def create_dataset_from_manifest(
 
     # Decode and preprocess
     dataset = dataset.map(
-        lambda p, l: load_and_preprocess_image(p, l, target_size=target_size),
+        lambda p, l: load_and_preprocess_image(
+            p, l, target_size=target_size, preprocess_mode=preprocess_mode
+        ),
         num_parallel_calls=tf.data.AUTOTUNE,
     )
 

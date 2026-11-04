@@ -1,0 +1,33 @@
+{
+  "dataset_root": "C:\\DL_PROJECT\\data\\raw\\realwaste",
+  "total_images_scanned": 4752,
+  "valid_images": 4752,
+  "corrupt_images": 0,
+  "class_distribution": {
+    "Plastic": 921,
+    "Metal": 790,
+    "Paper": 500,
+    "Miscellaneous Trash": 495,
+    "Cardboard": 461,
+    "Vegetation": 436,
+    "Glass": 420,
+    "Food Organics": 411,
+    "Textile Trash": 318
+  },
+  "empty_directories": [],
+  "unexpected_classes": [
+    "realwaste-main"
+  ],
+  "distinct_resolutions": [
+    {
+      "width": 524,
+      "height": 524
+    }
+  ],
+  "color_modes": {
+    "RGB": 4752
+  },
+  "exact_duplicate_groups_count": 0,
+  "exact_duplicate_files_count": 0,
+  "near_duplicate_pairs_count": 0
+}
