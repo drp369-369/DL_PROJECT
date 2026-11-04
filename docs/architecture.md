@@ -121,24 +121,49 @@ The custom baseline is implemented in [src/ecolens/models/custom_cnn.py](file://
   - `ReduceLROnPlateau`: Halves learning rate when validation loss plateaus for 3 epochs (min $\text{lr} = 10^{-6}$).
   - `CSVLogger`: Logs per-epoch train and validation metrics to `results/metrics/custom_cnn_history.csv`.
 
-### 4.2 MobileNetV2 Transfer Learning
-- Pre-trained ImageNet backbone with inverted residual blocks.
-- **Phase 1 (Feature Extraction)**: Backbone frozen (`trainable = False`), training custom dense projection head (`epochs = 15`, `lr = 1e-3`).
-- **Phase 2 (Fine-Tuning)**: Unfreeze backbone from layer 100 onwards with reduced learning rate (`epochs = 15`, `lr = 5e-5`).
-- Target last convolutional layer for Grad-CAM: `Conv_1`.
+### 4.2 MobileNetV2 Transfer Learning Architecture
+
+Implemented in [src/ecolens/models/mobilenet.py](file:///c:/DL_PROJECT/src/ecolens/models/mobilenet.py) and trained via [src/ecolens/training/train_mobilenet.py](file:///c:/DL_PROJECT/src/ecolens/training/train_mobilenet.py).
+
+- **Input Preprocessing Contract:** Normalized strictly via `tf.keras.applications.mobilenet_v2.preprocess_input` mapping float32 RGB values to $[-1.0, 1.0]$.
+- **Backbone Feature Extractor:** Pre-trained ImageNet `MobileNetV2` with `include_top=False` (154 layers, 2,257,984 parameters).
+- **Classification Head:**
+  - GlobalAveragePooling2D: Compresses $(7, 7, 1280)$ feature maps to 1280-dim representation.
+  - Dense projection layer (256 units, L2 penalty $10^{-4}$).
+  - BatchNormalization + Mish non-linear activation.
+  - Dropout ($p = 0.3$) for co-adaptation prevention.
+  - Final classification layer: Dense(9, activation="softmax") outputting posterior probabilities across the 9 RealWaste classes.
+- **Two-Stage Training Strategy:**
+  - **Stage A (Frozen Backbone):** Backbone frozen (`trainable = False`), training only newly initialized classification head (Adam, $\text{lr} = 10^{-3}$, 10 epochs).
+  - **Stage B (Controlled Fine-Tuning):** Backbone unfrozen from layer 100 to 154 with conservative learning rate ($\text{lr} = 5 \times 10^{-5}$). All `BatchNormalization` layers remain strictly frozen in inference mode to prevent destroying pre-trained batch statistics.
+- **Saved Artifacts:** `artifacts/models/mobilenetv2_p1.keras`, `artifacts/models/mobilenetv2_best.keras`, and `artifacts/models/mobilenetv2_metadata.json`.
 
 ---
 
-## 5. Explainability (XAI) & Optimization
+## 5. Explainability (XAI) & Edge Optimization
 
-### 5.1 Grad-CAM Visual Inspection
-- Computes gradients of the top predicted class score with respect to feature activation maps of the final convolutional layer.
-- Produces normalized 2D heatmaps overlaid onto the original 224x224 RGB input image.
-- Verifies that model decisions rely on true item features (e.g. bottle mouth, cardboard texture) rather than background artifacts.
+### 5.1 Grad-CAM Visual Attribution Engine
+Implemented in [src/ecolens/explainability/gradcam.py](file:///c:/DL_PROJECT/src/ecolens/explainability/gradcam.py).
 
-### 5.2 Edge Model Quantization
-- Exports best MobileNetV2 model to TensorFlow Lite (`.tflite`).
-- Implements Post-Training Quantization (Dynamic Range / INT8) to minimize storage footprint and achieve sub-50ms inference latency for edge deployment.
+- **Theoretical Foundation:** Selvaraju et al. (ICCV 2017). Computes gradient of score $y^c$ for class $c$ with respect to feature activation maps $A^k$ of the final conv layer:
+  $$\alpha_k^c = \frac{1}{Z} \sum_{i} \sum_{j} \frac{\partial y^c}{\partial A_{ij}^k}$$
+  $$L_{\text{Grad-CAM}}^c = \text{ReLU}\left( \sum_k \alpha_k^c A^k \right)$$
+- **Target Layers:**
+  - Custom CNN: `conv2d_last` (output shape: $(28, 28, 256)$).
+  - MobileNetV2: `out_relu` (output shape: $(7, 7, 1280)$).
+- **Nested Submodel Handling:** Seamlessly partitions models with nested backbones into a feature extractor submodel and a classification head submodel, ensuring clean GradientTape gradient tracking without disconnected graph errors.
+- **Normalization & Visualization:** Safe normalization to $[0.0, 1.0]$ with $\epsilon = 10^{-8}$, bilinear upsampling to $(224, 224)$, Jet colormapping, and alpha blending ($\alpha = 0.4$) over the original RGB image.
+- **Scope & Caveats:** Grad-CAM provides qualitative spatial correlation and saliency attribution; it does not claim to establish formal causal proofs of model reasoning.
+
+### 5.2 Edge Model Quantization & Benchmarking
+Implemented in [src/ecolens/optimization/quantize.py](file:///c:/DL_PROJECT/src/ecolens/optimization/quantize.py) and [src/ecolens/evaluation/benchmark.py](file:///c:/DL_PROJECT/src/ecolens/evaluation/benchmark.py).
+
+- **TFLite Conversion Formats:**
+  1. **Standard FP32:** Unquantized flatbuffer representation (`mobilenetv2_fp32.tflite`, 9.72 MB, 64% size reduction from Keras).
+  2. **Dynamic Range INT8 Post-Training Quantization:** Quantizes weights to 8-bit integers while computing activations dynamically at runtime (`mobilenetv2_dynamic_range.tflite`, 2.71 MB, **90.0% size reduction**).
+  3. **Float16 Quantization:** Quantizes weights to IEEE FP16 (`mobilenetv2_float16.tflite`, 4.90 MB, 81.8% size reduction).
+- **Calibration Split Integrity:** Calibration uses representative samples drawn strictly from `train_manifest.csv`; no validation or test samples are exposed during calibration.
+- **Empirical Measurement Contract:** Benchmarks cold model load time separately, executes 10 warmup iterations, followed by 100 timed single-image runs recording mean, median, standard deviation, P90, P95, and P99 latencies on CPU.
 
 ---
 
