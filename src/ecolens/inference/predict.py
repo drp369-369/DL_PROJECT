@@ -81,8 +81,26 @@ class WastePredictor:
             self.keras_model = None
         else:
             logger.info("Loading Keras model from %s...", self.model_path.name)
-            self.keras_model = tf.keras.models.load_model(self.model_path)
-            self.interpreter = None
+            try:
+                self.keras_model = tf.keras.models.load_model(self.model_path, compile=False)
+                self.interpreter = None
+            except Exception as ex:
+                fallback_fp16 = self.model_path.parent / "model_fp16.tflite"
+                if fallback_fp16.is_file():
+                    logger.warning(
+                        "Keras load failed (%s); falling back to TFLite Float16 (%s).",
+                        ex,
+                        fallback_fp16.name,
+                    )
+                    self.model_path = fallback_fp16
+                    self.is_tflite = True
+                    self.interpreter = tf.lite.Interpreter(model_path=str(fallback_fp16))
+                    self.interpreter.allocate_tensors()
+                    self.input_details = self.interpreter.get_input_details()[0]
+                    self.output_details = self.interpreter.get_output_details()[0]
+                    self.keras_model = None
+                else:
+                    raise
 
     def preprocess_image(
         self,

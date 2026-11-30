@@ -236,8 +236,8 @@ def render_classification_page() -> None:
         c_mod, c_conf = st.columns([2, 1])
         with c_mod:
             model_options = {
-                "EcoLens 2.0 MobileNetV2 (Optimized Keras) [Recommended]": "artifacts/experiments/exp_mobilenet_extended/model.keras",
-                "EcoLens 2.0 MobileNetV2 TFLite (Float16 Edge)": "artifacts/experiments/exp_mobilenet_extended/model_fp16.tflite",
+                "EcoLens 2.0 MobileNetV2 TFLite (Float16 Edge — 71.95% Acc) [Recommended]": "artifacts/experiments/exp_mobilenet_extended/model_fp16.tflite",
+                "EcoLens 2.0 MobileNetV2 (Optimized Keras + Grad-CAM)": "artifacts/experiments/exp_mobilenet_extended/model.keras",
                 "EcoLens 2.0 MobileNetV2 TFLite (Full-Integer INT8)": "artifacts/experiments/exp_mobilenet_extended/model_full_int8.tflite",
                 "Baseline MobileNetV2 (Original Phase 3 Keras)": "artifacts/models/mobilenetv2_best.keras",
                 "Baseline Custom CNN (Original Phase 2 Keras)": "artifacts/models/custom_cnn_best.keras",
@@ -462,7 +462,7 @@ def render_classification_page() -> None:
         "of the image that most heavily influenced the neural network's classification."
     )
 
-    is_tflite = selected_model_path.endswith(".tflite")
+    is_tflite = selected_model_path.endswith(".tflite") or predictor.is_tflite
     if is_tflite:
         st.info(
             "ℹ️ Grad-CAM computation requires backpropagation gradients (via `tf.GradientTape`) "
