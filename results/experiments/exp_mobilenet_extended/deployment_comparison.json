@@ -1,0 +1,74 @@
+{
+  "model": "exp_mobilenet_extended",
+  "full_int8_tensor_verification": {
+    "file_size_mb": 2.91,
+    "input_dtype": "<class 'numpy.int8'>",
+    "input_quantization": [
+      0.007843137718737125,
+      -1
+    ],
+    "output_dtype": "<class 'numpy.int8'>",
+    "output_quantization": [
+      0.00390625,
+      -128
+    ],
+    "builtin_ops_count": 8,
+    "builtin_ops_sample": [
+      "ADD",
+      "CONV_2D",
+      "DELEGATE",
+      "DEPTHWISE_CONV_2D",
+      "FULLY_CONNECTED",
+      "MEAN",
+      "PAD",
+      "SOFTMAX"
+    ]
+  },
+  "variants": [
+    {
+      "variant": "Keras FP32",
+      "file_size_mb": 26.97,
+      "test_accuracy": 0.7167,
+      "macro_f1": 0.6949,
+      "food_organics_recall": 0.3443,
+      "median_latency_ms": null,
+      "fps": null
+    },
+    {
+      "variant": "TFLite FP32",
+      "file_size_mb": 9.72,
+      "test_accuracy": 0.7167,
+      "macro_f1": 0.6949,
+      "food_organics_recall": 0.3443,
+      "median_latency_ms": 9.64,
+      "fps": 103.73
+    },
+    {
+      "variant": "TFLite FP16",
+      "file_size_mb": 4.9,
+      "test_accuracy": 0.7195,
+      "macro_f1": 0.698,
+      "food_organics_recall": 0.3443,
+      "median_latency_ms": 9.6,
+      "fps": 104.19
+    },
+    {
+      "variant": "TFLite Dynamic INT8",
+      "file_size_mb": 2.71,
+      "test_accuracy": 0.7181,
+      "macro_f1": 0.6933,
+      "food_organics_recall": 0.3115,
+      "median_latency_ms": 121.81,
+      "fps": 8.21
+    },
+    {
+      "variant": "TFLite Full INT8",
+      "file_size_mb": 2.91,
+      "test_accuracy": 0.7055,
+      "macro_f1": 0.6821,
+      "food_organics_recall": 0.3443,
+      "median_latency_ms": 7.36,
+      "fps": 135.86
+    }
+  ]
+}

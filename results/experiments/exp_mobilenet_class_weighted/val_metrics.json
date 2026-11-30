@@ -1,0 +1,85 @@
+{
+  "val_accuracy": 0.7374,
+  "val_macro_precision": 0.7864,
+  "val_macro_recall": 0.7413,
+  "val_macro_f1": 0.7399,
+  "val_weighted_f1": 0.7378,
+  "food_organics_precision": 0.9688,
+  "food_organics_recall": 0.5,
+  "food_organics_f1": 0.6596,
+  "per_class": {
+    "Cardboard": {
+      "precision": 0.92,
+      "recall": 0.6667,
+      "f1_score": 0.7731,
+      "support": 69
+    },
+    "Food Organics": {
+      "precision": 0.9688,
+      "recall": 0.5,
+      "f1_score": 0.6596,
+      "support": 62
+    },
+    "Glass": {
+      "precision": 0.9474,
+      "recall": 0.5714,
+      "f1_score": 0.7129,
+      "support": 63
+    },
+    "Metal": {
+      "precision": 0.8,
+      "recall": 0.6441,
+      "f1_score": 0.7136,
+      "support": 118
+    },
+    "Miscellaneous Trash": {
+      "precision": 0.5,
+      "recall": 0.7703,
+      "f1_score": 0.6064,
+      "support": 74
+    },
+    "Paper": {
+      "precision": 0.85,
+      "recall": 0.9067,
+      "f1_score": 0.8774,
+      "support": 75
+    },
+    "Plastic": {
+      "precision": 0.6839,
+      "recall": 0.7681,
+      "f1_score": 0.7235,
+      "support": 138
+    },
+    "Textile Trash": {
+      "precision": 0.6,
+      "recall": 0.875,
+      "f1_score": 0.7119,
+      "support": 48
+    },
+    "Vegetation": {
+      "precision": 0.8077,
+      "recall": 0.9692,
+      "f1_score": 0.8811,
+      "support": 65
+    }
+  },
+  "experiment": "exp_mobilenet_class_weighted",
+  "use_class_weights": true,
+  "use_focal_loss": false,
+  "class_weights_train_only": {
+    "0": 1.1444788441692466,
+    "1": 1.2835648148148149,
+    "2": 1.2573696145124718,
+    "3": 0.6684749849306811,
+    "4": 1.0684007707129095,
+    "5": 1.0561904761904761,
+    "6": 0.5731266149870801,
+    "7": 1.6576980568011959,
+    "8": 1.2120218579234974
+  },
+  "stage1_epochs_run": 8,
+  "stage2_epochs_run": 8,
+  "train_time_sec": 978.48,
+  "checkpoint_path": "artifacts\\experiments\\exp_mobilenet_class_weighted\\model.keras",
+  "model_size_mb": 26.97
+}

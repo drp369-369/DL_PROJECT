@@ -215,18 +215,76 @@ RECYCLING_KNOWLEDGE_BASE: Dict[str, Dict[str, Any]] = {
 }
 
 
+SUPPORTED_REGIONS: List[str] = ["India", "Australia", "USA", "EU"]
+
+REGIONAL_SYSTEM_OVERVIEW: Dict[str, Dict[str, Any]] = {
+    "India": {
+        "overview": (
+            "Under general Solid Waste Management (SWM) Rules, 2016 practices, Indian households typically "
+            "segregate waste into three primary streams: (1) Wet Waste (biodegradable food scraps, garden waste), "
+            "(2) Dry Waste (clean paper, cardboard, plastics, metals, glass, textiles), and "
+            "(3) Domestic Hazardous Waste (sanitary waste, expired medicines, batteries, paint/chemical containers). "
+            "Exact bin colors and collection schedules vary by Urban Local Body (ULB) / municipality."
+        ),
+        "reference": "Central Pollution Control Board (CPCB) / Ministry of Environment, Forest and Climate Change (MoEFCC) SWM Rules.",
+        "class_streams": {
+            "Cardboard": "Dry Waste (clean, flattened, dry) — Keep separate from wet kitchen waste.",
+            "Food Organics": "Wet Waste (Biodegradable) — Suitable for municipal composting or home compost.",
+            "Glass": "Dry Waste (rinse and wrap broken glass safely before handover).",
+            "Metal": "Dry Waste (clean metal cans/scrap; aerosol/paint cans may be Domestic Hazardous).",
+            "Miscellaneous Trash": "Residual / Non-Recyclable or Domestic Hazardous depending on item composition.",
+            "Paper": "Dry Waste (clean & dry); food-soiled paper typically goes to Wet or Residual waste.",
+            "Plastic": "Dry Waste (clean & dry); multi-layered/soiled sachets often go to residual collection unless local EPR accepts them.",
+            "Textile Trash": "Dry Waste / Reuse Donation; soiled sanitary textiles belong in Domestic Hazardous / wrapped residual stream.",
+            "Vegetation": "Wet Waste (Biodegradable / Garden Compostable).",
+        },
+    },
+    "Australia": {
+        "overview": (
+            "Curbside sorting rules and bin configurations (such as commingled recycling, FOGO organics, "
+            "separate glass bins, and general waste) vary significantly by state and local council. "
+            "Do not assume universal bin colors across all councils."
+        ),
+        "reference": "Local Council Waste Guide & Australasian Recycling Label (arl.org.au).",
+        "class_streams": {},
+    },
+    "USA": {
+        "overview": (
+            "Recycling acceptance in the United States is determined at the municipal or county level "
+            "(MRF capability varies widely across cities—for example, glass or specific plastic resin codes "
+            "are accepted in some jurisdictions and excluded in others)."
+        ),
+        "reference": "U.S. Environmental Protection Agency (epa.gov/recycle) & local municipal sanitation directory.",
+        "class_streams": {},
+    },
+    "EU": {
+        "overview": (
+            "While the EU Waste Framework Directive establishes common recovery targets, household bin colors, "
+            "separate collection streams (paper, glass, bio-waste, packaging), and deposit-return schemes "
+            "differ by member state and municipality."
+        ),
+        "reference": "European Commission Waste Framework Directive & national/municipal sorting portal.",
+        "class_streams": {},
+    },
+}
+
+
 def get_recommendation(
     class_label: str,
     confidence: Optional[float] = None,
+    region: str = "India",
+    confidence_threshold: float = 0.50,
 ) -> Dict[str, Any]:
-    """Retrieve comprehensive recycling advice for a predicted class.
+    """Retrieve comprehensive recycling advice for a predicted class and region.
 
     Args:
         class_label: Predicted category string matching RealWaste taxonomy.
         confidence: Prediction probability in range [0.0, 1.0].
+        region: Regional guidance context ('India', 'Australia', 'USA', or 'EU').
+        confidence_threshold: Threshold below which a low-confidence warning is raised.
 
     Returns:
-        Structured dictionary with guidance, warnings, preparation, and disclaimer.
+        Structured dictionary with guidance, warnings, preparation, regional context, and disclaimer.
     """
     normalized_label = class_label.strip()
 
@@ -259,21 +317,33 @@ def get_recommendation(
 
     # Low-confidence caveat
     low_confidence_flag = False
-    if confidence is not None and confidence < 0.50:
+    if confidence is not None and confidence < confidence_threshold:
         low_confidence_flag = True
         record["low_confidence_warning"] = (
-            f"Caution: Model confidence is low ({confidence * 100:.1f}%). "
+            f"Caution: Model confidence is low ({confidence * 100:.1f}% < {confidence_threshold * 100:.0f}% threshold). "
             "Please visually verify the item's true composition before sorting."
         )
 
     # Class-specific limitation warnings
     if matched_key == "Food Organics":
         record["model_limitation_notice"] = (
-            "Known Performance Note: The MobileNetV2 model demonstrates low recall (3.28%) on Food Organics "
-            "due to visual resemblance with vegetation and container packaging in RealWaste. Verify this classification."
+            "Known Baseline Note: The original MobileNetV2 baseline had low recall (3.28%) on Food Organics "
+            "due to visual overlap with vegetation and packaging in RealWaste. Always verify food/organic items."
         )
 
+    # Regional context (never claiming universal municipal authority)
+    selected_region = region if region in REGIONAL_SYSTEM_OVERVIEW else "India"
+    reg_info = REGIONAL_SYSTEM_OVERVIEW[selected_region]
+    regional_stream = reg_info["class_streams"].get(
+        matched_key or "",
+        f"Check local {selected_region} municipal sorting rules for '{matched_key or class_label}'.",
+    )
+
     record["class_label"] = matched_key or class_label
+    record["region"] = selected_region
+    record["regional_stream"] = regional_stream
+    record["regional_overview"] = reg_info["overview"]
+    record["regional_reference"] = reg_info["reference"]
     record["disclaimer"] = DEFAULT_DISCLAIMER
     record["is_low_confidence"] = low_confidence_flag
 

@@ -1,0 +1,6 @@
+variant,file_size_mb,test_accuracy,macro_f1,food_organics_recall,median_latency_ms,fps
+Keras FP32,26.97,0.7167,0.6949,0.3443,,
+TFLite FP32,9.72,0.7167,0.6949,0.3443,9.64,103.73
+TFLite FP16,4.9,0.7195,0.698,0.3443,9.6,104.19
+TFLite Dynamic INT8,2.71,0.7181,0.6933,0.3115,121.81,8.21
+TFLite Full INT8,2.91,0.7055,0.6821,0.3443,7.36,135.86

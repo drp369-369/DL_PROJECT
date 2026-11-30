@@ -1,0 +1,1215 @@
+{
+  "optimizers": [
+    {
+      "val_accuracy": 0.7851,
+      "val_macro_precision": 0.7863,
+      "val_macro_recall": 0.7852,
+      "val_macro_f1": 0.7844,
+      "val_weighted_f1": 0.7836,
+      "food_organics_precision": 0.7941,
+      "food_organics_recall": 0.871,
+      "food_organics_f1": 0.8308,
+      "per_class": {
+        "Cardboard": {
+          "precision": 0.8103,
+          "recall": 0.6812,
+          "f1_score": 0.7402,
+          "support": 69
+        },
+        "Food Organics": {
+          "precision": 0.7941,
+          "recall": 0.871,
+          "f1_score": 0.8308,
+          "support": 62
+        },
+        "Glass": {
+          "precision": 0.7966,
+          "recall": 0.746,
+          "f1_score": 0.7705,
+          "support": 63
+        },
+        "Metal": {
+          "precision": 0.7931,
+          "recall": 0.7797,
+          "f1_score": 0.7863,
+          "support": 118
+        },
+        "Miscellaneous Trash": {
+          "precision": 0.6866,
+          "recall": 0.6216,
+          "f1_score": 0.6525,
+          "support": 74
+        },
+        "Paper": {
+          "precision": 0.8,
+          "recall": 0.8533,
+          "f1_score": 0.8258,
+          "support": 75
+        },
+        "Plastic": {
+          "precision": 0.7603,
+          "recall": 0.8043,
+          "f1_score": 0.7817,
+          "support": 138
+        },
+        "Textile Trash": {
+          "precision": 0.7255,
+          "recall": 0.7708,
+          "f1_score": 0.7475,
+          "support": 48
+        },
+        "Vegetation": {
+          "precision": 0.9104,
+          "recall": 0.9385,
+          "f1_score": 0.9242,
+          "support": 65
+        }
+      },
+      "experiment": "SGD (lr=1e-2)",
+      "epochs_run": 20,
+      "final_train_acc": 0.9793,
+      "best_val_loss": 0.6688,
+      "train_time_sec": 12.94
+    },
+    {
+      "val_accuracy": 0.802,
+      "val_macro_precision": 0.8049,
+      "val_macro_recall": 0.8003,
+      "val_macro_f1": 0.8019,
+      "val_weighted_f1": 0.8012,
+      "food_organics_precision": 0.8906,
+      "food_organics_recall": 0.9194,
+      "food_organics_f1": 0.9048,
+      "per_class": {
+        "Cardboard": {
+          "precision": 0.7742,
+          "recall": 0.6957,
+          "f1_score": 0.7328,
+          "support": 69
+        },
+        "Food Organics": {
+          "precision": 0.8906,
+          "recall": 0.9194,
+          "f1_score": 0.9048,
+          "support": 62
+        },
+        "Glass": {
+          "precision": 0.8136,
+          "recall": 0.7619,
+          "f1_score": 0.7869,
+          "support": 63
+        },
+        "Metal": {
+          "precision": 0.7717,
+          "recall": 0.8305,
+          "f1_score": 0.8,
+          "support": 118
+        },
+        "Miscellaneous Trash": {
+          "precision": 0.7067,
+          "recall": 0.7162,
+          "f1_score": 0.7114,
+          "support": 74
+        },
+        "Paper": {
+          "precision": 0.7848,
+          "recall": 0.8267,
+          "f1_score": 0.8052,
+          "support": 75
+        },
+        "Plastic": {
+          "precision": 0.8074,
+          "recall": 0.7899,
+          "f1_score": 0.7985,
+          "support": 138
+        },
+        "Textile Trash": {
+          "precision": 0.7556,
+          "recall": 0.7083,
+          "f1_score": 0.7312,
+          "support": 48
+        },
+        "Vegetation": {
+          "precision": 0.9394,
+          "recall": 0.9538,
+          "f1_score": 0.9466,
+          "support": 65
+        }
+      },
+      "experiment": "SGD + Momentum (0.9)",
+      "epochs_run": 20,
+      "final_train_acc": 0.9898,
+      "best_val_loss": 0.6914,
+      "train_time_sec": 12.56
+    },
+    {
+      "val_accuracy": 0.7978,
+      "val_macro_precision": 0.8089,
+      "val_macro_recall": 0.7918,
+      "val_macro_f1": 0.7975,
+      "val_weighted_f1": 0.7973,
+      "food_organics_precision": 0.9016,
+      "food_organics_recall": 0.8871,
+      "food_organics_f1": 0.8943,
+      "per_class": {
+        "Cardboard": {
+          "precision": 0.7869,
+          "recall": 0.6957,
+          "f1_score": 0.7385,
+          "support": 69
+        },
+        "Food Organics": {
+          "precision": 0.9016,
+          "recall": 0.8871,
+          "f1_score": 0.8943,
+          "support": 62
+        },
+        "Glass": {
+          "precision": 0.7778,
+          "recall": 0.7778,
+          "f1_score": 0.7778,
+          "support": 63
+        },
+        "Metal": {
+          "precision": 0.8333,
+          "recall": 0.8051,
+          "f1_score": 0.819,
+          "support": 118
+        },
+        "Miscellaneous Trash": {
+          "precision": 0.6627,
+          "recall": 0.7432,
+          "f1_score": 0.7006,
+          "support": 74
+        },
+        "Paper": {
+          "precision": 0.8158,
+          "recall": 0.8267,
+          "f1_score": 0.8212,
+          "support": 75
+        },
+        "Plastic": {
+          "precision": 0.7467,
+          "recall": 0.8116,
+          "f1_score": 0.7778,
+          "support": 138
+        },
+        "Textile Trash": {
+          "precision": 0.8571,
+          "recall": 0.625,
+          "f1_score": 0.7229,
+          "support": 48
+        },
+        "Vegetation": {
+          "precision": 0.8986,
+          "recall": 0.9538,
+          "f1_score": 0.9254,
+          "support": 65
+        }
+      },
+      "experiment": "Nesterov Momentum (0.9)",
+      "epochs_run": 20,
+      "final_train_acc": 0.988,
+      "best_val_loss": 0.7302,
+      "train_time_sec": 13.45
+    },
+    {
+      "val_accuracy": 0.7949,
+      "val_macro_precision": 0.7964,
+      "val_macro_recall": 0.7977,
+      "val_macro_f1": 0.7967,
+      "val_weighted_f1": 0.7939,
+      "food_organics_precision": 0.8615,
+      "food_organics_recall": 0.9032,
+      "food_organics_f1": 0.8819,
+      "per_class": {
+        "Cardboard": {
+          "precision": 0.746,
+          "recall": 0.6812,
+          "f1_score": 0.7121,
+          "support": 69
+        },
+        "Food Organics": {
+          "precision": 0.8615,
+          "recall": 0.9032,
+          "f1_score": 0.8819,
+          "support": 62
+        },
+        "Glass": {
+          "precision": 0.7581,
+          "recall": 0.746,
+          "f1_score": 0.752,
+          "support": 63
+        },
+        "Metal": {
+          "precision": 0.8051,
+          "recall": 0.8051,
+          "f1_score": 0.8051,
+          "support": 118
+        },
+        "Miscellaneous Trash": {
+          "precision": 0.726,
+          "recall": 0.7162,
+          "f1_score": 0.7211,
+          "support": 74
+        },
+        "Paper": {
+          "precision": 0.8289,
+          "recall": 0.84,
+          "f1_score": 0.8344,
+          "support": 75
+        },
+        "Plastic": {
+          "precision": 0.7626,
+          "recall": 0.7681,
+          "f1_score": 0.7653,
+          "support": 138
+        },
+        "Textile Trash": {
+          "precision": 0.766,
+          "recall": 0.75,
+          "f1_score": 0.7579,
+          "support": 48
+        },
+        "Vegetation": {
+          "precision": 0.913,
+          "recall": 0.9692,
+          "f1_score": 0.9403,
+          "support": 65
+        }
+      },
+      "experiment": "AdaGrad (lr=1e-2)",
+      "epochs_run": 20,
+      "final_train_acc": 0.9934,
+      "best_val_loss": 0.66,
+      "train_time_sec": 13.0
+    },
+    {
+      "val_accuracy": 0.8174,
+      "val_macro_precision": 0.8229,
+      "val_macro_recall": 0.8142,
+      "val_macro_f1": 0.817,
+      "val_weighted_f1": 0.8183,
+      "food_organics_precision": 0.8387,
+      "food_organics_recall": 0.8387,
+      "food_organics_f1": 0.8387,
+      "per_class": {
+        "Cardboard": {
+          "precision": 0.8167,
+          "recall": 0.7101,
+          "f1_score": 0.7597,
+          "support": 69
+        },
+        "Food Organics": {
+          "precision": 0.8387,
+          "recall": 0.8387,
+          "f1_score": 0.8387,
+          "support": 62
+        },
+        "Glass": {
+          "precision": 0.8448,
+          "recall": 0.7778,
+          "f1_score": 0.8099,
+          "support": 63
+        },
+        "Metal": {
+          "precision": 0.8584,
+          "recall": 0.822,
+          "f1_score": 0.8398,
+          "support": 118
+        },
+        "Miscellaneous Trash": {
+          "precision": 0.6333,
+          "recall": 0.7703,
+          "f1_score": 0.6951,
+          "support": 74
+        },
+        "Paper": {
+          "precision": 0.8333,
+          "recall": 0.8667,
+          "f1_score": 0.8497,
+          "support": 75
+        },
+        "Plastic": {
+          "precision": 0.8156,
+          "recall": 0.8333,
+          "f1_score": 0.8244,
+          "support": 138
+        },
+        "Textile Trash": {
+          "precision": 0.8409,
+          "recall": 0.7708,
+          "f1_score": 0.8043,
+          "support": 48
+        },
+        "Vegetation": {
+          "precision": 0.9242,
+          "recall": 0.9385,
+          "f1_score": 0.9313,
+          "support": 65
+        }
+      },
+      "experiment": "AdaDelta (lr=1.0)",
+      "epochs_run": 20,
+      "final_train_acc": 0.9964,
+      "best_val_loss": 0.6829,
+      "train_time_sec": 15.43
+    },
+    {
+      "val_accuracy": 0.7893,
+      "val_macro_precision": 0.7853,
+      "val_macro_recall": 0.7963,
+      "val_macro_f1": 0.7885,
+      "val_weighted_f1": 0.7873,
+      "food_organics_precision": 0.8689,
+      "food_organics_recall": 0.8548,
+      "food_organics_f1": 0.8618,
+      "per_class": {
+        "Cardboard": {
+          "precision": 0.7463,
+          "recall": 0.7246,
+          "f1_score": 0.7353,
+          "support": 69
+        },
+        "Food Organics": {
+          "precision": 0.8689,
+          "recall": 0.8548,
+          "f1_score": 0.8618,
+          "support": 62
+        },
+        "Glass": {
+          "precision": 0.7015,
+          "recall": 0.746,
+          "f1_score": 0.7231,
+          "support": 63
+        },
+        "Metal": {
+          "precision": 0.7761,
+          "recall": 0.8814,
+          "f1_score": 0.8254,
+          "support": 118
+        },
+        "Miscellaneous Trash": {
+          "precision": 0.6761,
+          "recall": 0.6486,
+          "f1_score": 0.6621,
+          "support": 74
+        },
+        "Paper": {
+          "precision": 0.8421,
+          "recall": 0.8533,
+          "f1_score": 0.8477,
+          "support": 75
+        },
+        "Plastic": {
+          "precision": 0.8545,
+          "recall": 0.6812,
+          "f1_score": 0.7581,
+          "support": 138
+        },
+        "Textile Trash": {
+          "precision": 0.76,
+          "recall": 0.7917,
+          "f1_score": 0.7755,
+          "support": 48
+        },
+        "Vegetation": {
+          "precision": 0.8421,
+          "recall": 0.9846,
+          "f1_score": 0.9078,
+          "support": 65
+        }
+      },
+      "experiment": "RMSprop (lr=1e-3)",
+      "epochs_run": 20,
+      "final_train_acc": 0.9865,
+      "best_val_loss": 0.6709,
+      "train_time_sec": 14.73
+    },
+    {
+      "val_accuracy": 0.816,
+      "val_macro_precision": 0.8281,
+      "val_macro_recall": 0.8086,
+      "val_macro_f1": 0.8164,
+      "val_weighted_f1": 0.8162,
+      "food_organics_precision": 0.8852,
+      "food_organics_recall": 0.871,
+      "food_organics_f1": 0.878,
+      "per_class": {
+        "Cardboard": {
+          "precision": 0.7286,
+          "recall": 0.7391,
+          "f1_score": 0.7338,
+          "support": 69
+        },
+        "Food Organics": {
+          "precision": 0.8852,
+          "recall": 0.871,
+          "f1_score": 0.878,
+          "support": 62
+        },
+        "Glass": {
+          "precision": 0.8545,
+          "recall": 0.746,
+          "f1_score": 0.7966,
+          "support": 63
+        },
+        "Metal": {
+          "precision": 0.7826,
+          "recall": 0.9153,
+          "f1_score": 0.8438,
+          "support": 118
+        },
+        "Miscellaneous Trash": {
+          "precision": 0.7037,
+          "recall": 0.7703,
+          "f1_score": 0.7355,
+          "support": 74
+        },
+        "Paper": {
+          "precision": 0.8676,
+          "recall": 0.7867,
+          "f1_score": 0.8252,
+          "support": 75
+        },
+        "Plastic": {
+          "precision": 0.8088,
+          "recall": 0.7971,
+          "f1_score": 0.8029,
+          "support": 138
+        },
+        "Textile Trash": {
+          "precision": 0.8537,
+          "recall": 0.7292,
+          "f1_score": 0.7865,
+          "support": 48
+        },
+        "Vegetation": {
+          "precision": 0.9677,
+          "recall": 0.9231,
+          "f1_score": 0.9449,
+          "support": 65
+        }
+      },
+      "experiment": "Adam (lr=1e-3)",
+      "epochs_run": 20,
+      "final_train_acc": 0.9787,
+      "best_val_loss": 0.6637,
+      "train_time_sec": 14.39
+    }
+  ],
+  "lr_schedules": [
+    {
+      "val_accuracy": 0.816,
+      "val_macro_precision": 0.8281,
+      "val_macro_recall": 0.8086,
+      "val_macro_f1": 0.8164,
+      "val_weighted_f1": 0.8162,
+      "food_organics_precision": 0.8852,
+      "food_organics_recall": 0.871,
+      "food_organics_f1": 0.878,
+      "per_class": {
+        "Cardboard": {
+          "precision": 0.7286,
+          "recall": 0.7391,
+          "f1_score": 0.7338,
+          "support": 69
+        },
+        "Food Organics": {
+          "precision": 0.8852,
+          "recall": 0.871,
+          "f1_score": 0.878,
+          "support": 62
+        },
+        "Glass": {
+          "precision": 0.8545,
+          "recall": 0.746,
+          "f1_score": 0.7966,
+          "support": 63
+        },
+        "Metal": {
+          "precision": 0.7826,
+          "recall": 0.9153,
+          "f1_score": 0.8438,
+          "support": 118
+        },
+        "Miscellaneous Trash": {
+          "precision": 0.7037,
+          "recall": 0.7703,
+          "f1_score": 0.7355,
+          "support": 74
+        },
+        "Paper": {
+          "precision": 0.8676,
+          "recall": 0.7867,
+          "f1_score": 0.8252,
+          "support": 75
+        },
+        "Plastic": {
+          "precision": 0.8088,
+          "recall": 0.7971,
+          "f1_score": 0.8029,
+          "support": 138
+        },
+        "Textile Trash": {
+          "precision": 0.8537,
+          "recall": 0.7292,
+          "f1_score": 0.7865,
+          "support": 48
+        },
+        "Vegetation": {
+          "precision": 0.9677,
+          "recall": 0.9231,
+          "f1_score": 0.9449,
+          "support": 65
+        }
+      },
+      "experiment": "Fixed LR (1e-3)",
+      "epochs_run": 20,
+      "final_train_acc": 0.9787,
+      "best_val_loss": 0.6637,
+      "train_time_sec": 14.08
+    },
+    {
+      "val_accuracy": 0.8188,
+      "val_macro_precision": 0.8232,
+      "val_macro_recall": 0.8191,
+      "val_macro_f1": 0.8201,
+      "val_weighted_f1": 0.8178,
+      "food_organics_precision": 0.8235,
+      "food_organics_recall": 0.9032,
+      "food_organics_f1": 0.8615,
+      "per_class": {
+        "Cardboard": {
+          "precision": 0.8197,
+          "recall": 0.7246,
+          "f1_score": 0.7692,
+          "support": 69
+        },
+        "Food Organics": {
+          "precision": 0.8235,
+          "recall": 0.9032,
+          "f1_score": 0.8615,
+          "support": 62
+        },
+        "Glass": {
+          "precision": 0.8065,
+          "recall": 0.7937,
+          "f1_score": 0.8,
+          "support": 63
+        },
+        "Metal": {
+          "precision": 0.8235,
+          "recall": 0.8305,
+          "f1_score": 0.827,
+          "support": 118
+        },
+        "Miscellaneous Trash": {
+          "precision": 0.726,
+          "recall": 0.7162,
+          "f1_score": 0.7211,
+          "support": 74
+        },
+        "Paper": {
+          "precision": 0.8462,
+          "recall": 0.88,
+          "f1_score": 0.8627,
+          "support": 75
+        },
+        "Plastic": {
+          "precision": 0.7929,
+          "recall": 0.8043,
+          "f1_score": 0.7986,
+          "support": 138
+        },
+        "Textile Trash": {
+          "precision": 0.8571,
+          "recall": 0.75,
+          "f1_score": 0.8,
+          "support": 48
+        },
+        "Vegetation": {
+          "precision": 0.913,
+          "recall": 0.9692,
+          "f1_score": 0.9403,
+          "support": 65
+        }
+      },
+      "experiment": "Step Decay",
+      "epochs_run": 20,
+      "final_train_acc": 0.9979,
+      "best_val_loss": 0.6263,
+      "train_time_sec": 13.91
+    },
+    {
+      "val_accuracy": 0.8315,
+      "val_macro_precision": 0.834,
+      "val_macro_recall": 0.832,
+      "val_macro_f1": 0.8321,
+      "val_weighted_f1": 0.8302,
+      "food_organics_precision": 0.8382,
+      "food_organics_recall": 0.9194,
+      "food_organics_f1": 0.8769,
+      "per_class": {
+        "Cardboard": {
+          "precision": 0.7879,
+          "recall": 0.7536,
+          "f1_score": 0.7704,
+          "support": 69
+        },
+        "Food Organics": {
+          "precision": 0.8382,
+          "recall": 0.9194,
+          "f1_score": 0.8769,
+          "support": 62
+        },
+        "Glass": {
+          "precision": 0.8226,
+          "recall": 0.8095,
+          "f1_score": 0.816,
+          "support": 63
+        },
+        "Metal": {
+          "precision": 0.824,
+          "recall": 0.8729,
+          "f1_score": 0.8477,
+          "support": 118
+        },
+        "Miscellaneous Trash": {
+          "precision": 0.8,
+          "recall": 0.7027,
+          "f1_score": 0.7482,
+          "support": 74
+        },
+        "Paper": {
+          "precision": 0.88,
+          "recall": 0.88,
+          "f1_score": 0.88,
+          "support": 75
+        },
+        "Plastic": {
+          "precision": 0.8102,
+          "recall": 0.8043,
+          "f1_score": 0.8073,
+          "support": 138
+        },
+        "Textile Trash": {
+          "precision": 0.8444,
+          "recall": 0.7917,
+          "f1_score": 0.8172,
+          "support": 48
+        },
+        "Vegetation": {
+          "precision": 0.8986,
+          "recall": 0.9538,
+          "f1_score": 0.9254,
+          "support": 65
+        }
+      },
+      "experiment": "Exponential Decay",
+      "epochs_run": 20,
+      "final_train_acc": 0.9982,
+      "best_val_loss": 0.6276,
+      "train_time_sec": 14.54
+    },
+    {
+      "val_accuracy": 0.823,
+      "val_macro_precision": 0.8254,
+      "val_macro_recall": 0.8294,
+      "val_macro_f1": 0.8262,
+      "val_weighted_f1": 0.8215,
+      "food_organics_precision": 0.8485,
+      "food_organics_recall": 0.9032,
+      "food_organics_f1": 0.875,
+      "per_class": {
+        "Cardboard": {
+          "precision": 0.8065,
+          "recall": 0.7246,
+          "f1_score": 0.7634,
+          "support": 69
+        },
+        "Food Organics": {
+          "precision": 0.8485,
+          "recall": 0.9032,
+          "f1_score": 0.875,
+          "support": 62
+        },
+        "Glass": {
+          "precision": 0.7761,
+          "recall": 0.8254,
+          "f1_score": 0.8,
+          "support": 63
+        },
+        "Metal": {
+          "precision": 0.7863,
+          "recall": 0.8729,
+          "f1_score": 0.8273,
+          "support": 118
+        },
+        "Miscellaneous Trash": {
+          "precision": 0.7761,
+          "recall": 0.7027,
+          "f1_score": 0.7376,
+          "support": 74
+        },
+        "Paper": {
+          "precision": 0.8571,
+          "recall": 0.88,
+          "f1_score": 0.8684,
+          "support": 75
+        },
+        "Plastic": {
+          "precision": 0.832,
+          "recall": 0.7536,
+          "f1_score": 0.7909,
+          "support": 138
+        },
+        "Textile Trash": {
+          "precision": 0.8333,
+          "recall": 0.8333,
+          "f1_score": 0.8333,
+          "support": 48
+        },
+        "Vegetation": {
+          "precision": 0.913,
+          "recall": 0.9692,
+          "f1_score": 0.9403,
+          "support": 65
+        }
+      },
+      "experiment": "ReduceLROnPlateau",
+      "epochs_run": 20,
+      "final_train_acc": 0.9976,
+      "best_val_loss": 0.6377,
+      "train_time_sec": 14.17
+    },
+    {
+      "val_accuracy": 0.8244,
+      "val_macro_precision": 0.8275,
+      "val_macro_recall": 0.8289,
+      "val_macro_f1": 0.8271,
+      "val_weighted_f1": 0.823,
+      "food_organics_precision": 0.8615,
+      "food_organics_recall": 0.9032,
+      "food_organics_f1": 0.8819,
+      "per_class": {
+        "Cardboard": {
+          "precision": 0.8276,
+          "recall": 0.6957,
+          "f1_score": 0.7559,
+          "support": 69
+        },
+        "Food Organics": {
+          "precision": 0.8615,
+          "recall": 0.9032,
+          "f1_score": 0.8819,
+          "support": 62
+        },
+        "Glass": {
+          "precision": 0.7846,
+          "recall": 0.8095,
+          "f1_score": 0.7969,
+          "support": 63
+        },
+        "Metal": {
+          "precision": 0.8145,
+          "recall": 0.8559,
+          "f1_score": 0.8347,
+          "support": 118
+        },
+        "Miscellaneous Trash": {
+          "precision": 0.791,
+          "recall": 0.7162,
+          "f1_score": 0.7518,
+          "support": 74
+        },
+        "Paper": {
+          "precision": 0.8333,
+          "recall": 0.8667,
+          "f1_score": 0.8497,
+          "support": 75
+        },
+        "Plastic": {
+          "precision": 0.8015,
+          "recall": 0.7899,
+          "f1_score": 0.7956,
+          "support": 138
+        },
+        "Textile Trash": {
+          "precision": 0.82,
+          "recall": 0.8542,
+          "f1_score": 0.8367,
+          "support": 48
+        },
+        "Vegetation": {
+          "precision": 0.913,
+          "recall": 0.9692,
+          "f1_score": 0.9403,
+          "support": 65
+        }
+      },
+      "experiment": "Cosine Decay",
+      "epochs_run": 20,
+      "final_train_acc": 0.9988,
+      "best_val_loss": 0.6259,
+      "train_time_sec": 13.89
+    }
+  ],
+  "regularization": [
+    {
+      "val_accuracy": 0.7219,
+      "val_macro_precision": 0.7659,
+      "val_macro_recall": 0.7098,
+      "val_macro_f1": 0.7168,
+      "val_weighted_f1": 0.7192,
+      "food_organics_precision": 0.9556,
+      "food_organics_recall": 0.6935,
+      "food_organics_f1": 0.8037,
+      "per_class": {
+        "Cardboard": {
+          "precision": 0.6579,
+          "recall": 0.7246,
+          "f1_score": 0.6897,
+          "support": 69
+        },
+        "Food Organics": {
+          "precision": 0.9556,
+          "recall": 0.6935,
+          "f1_score": 0.8037,
+          "support": 62
+        },
+        "Glass": {
+          "precision": 0.9091,
+          "recall": 0.4762,
+          "f1_score": 0.625,
+          "support": 63
+        },
+        "Metal": {
+          "precision": 0.6011,
+          "recall": 0.9068,
+          "f1_score": 0.723,
+          "support": 118
+        },
+        "Miscellaneous Trash": {
+          "precision": 0.5714,
+          "recall": 0.7027,
+          "f1_score": 0.6303,
+          "support": 74
+        },
+        "Paper": {
+          "precision": 0.8333,
+          "recall": 0.7333,
+          "f1_score": 0.7801,
+          "support": 75
+        },
+        "Plastic": {
+          "precision": 0.8365,
+          "recall": 0.6304,
+          "f1_score": 0.719,
+          "support": 138
+        },
+        "Textile Trash": {
+          "precision": 0.7812,
+          "recall": 0.5208,
+          "f1_score": 0.625,
+          "support": 48
+        },
+        "Vegetation": {
+          "precision": 0.7471,
+          "recall": 1.0,
+          "f1_score": 0.8553,
+          "support": 65
+        }
+      },
+      "experiment": "No Regularization",
+      "epochs_run": 20,
+      "final_train_acc": 0.9775,
+      "best_val_loss": 0.6163,
+      "train_time_sec": 12.45
+    },
+    {
+      "val_accuracy": 0.7654,
+      "val_macro_precision": 0.7692,
+      "val_macro_recall": 0.7728,
+      "val_macro_f1": 0.7627,
+      "val_weighted_f1": 0.7642,
+      "food_organics_precision": 0.803,
+      "food_organics_recall": 0.8548,
+      "food_organics_f1": 0.8281,
+      "per_class": {
+        "Cardboard": {
+          "precision": 0.8302,
+          "recall": 0.6377,
+          "f1_score": 0.7213,
+          "support": 69
+        },
+        "Food Organics": {
+          "precision": 0.803,
+          "recall": 0.8548,
+          "f1_score": 0.8281,
+          "support": 62
+        },
+        "Glass": {
+          "precision": 0.7077,
+          "recall": 0.7302,
+          "f1_score": 0.7188,
+          "support": 63
+        },
+        "Metal": {
+          "precision": 0.8091,
+          "recall": 0.7542,
+          "f1_score": 0.7807,
+          "support": 118
+        },
+        "Miscellaneous Trash": {
+          "precision": 0.7963,
+          "recall": 0.5811,
+          "f1_score": 0.6719,
+          "support": 74
+        },
+        "Paper": {
+          "precision": 0.6,
+          "recall": 0.92,
+          "f1_score": 0.7263,
+          "support": 75
+        },
+        "Plastic": {
+          "precision": 0.8347,
+          "recall": 0.7319,
+          "f1_score": 0.7799,
+          "support": 138
+        },
+        "Textile Trash": {
+          "precision": 0.7037,
+          "recall": 0.7917,
+          "f1_score": 0.7451,
+          "support": 48
+        },
+        "Vegetation": {
+          "precision": 0.8378,
+          "recall": 0.9538,
+          "f1_score": 0.8921,
+          "support": 65
+        }
+      },
+      "experiment": "L1 (1e-4)",
+      "epochs_run": 20,
+      "final_train_acc": 0.9793,
+      "best_val_loss": 1.218,
+      "train_time_sec": 13.22
+    },
+    {
+      "val_accuracy": 0.8216,
+      "val_macro_precision": 0.8219,
+      "val_macro_recall": 0.8163,
+      "val_macro_f1": 0.8182,
+      "val_weighted_f1": 0.8218,
+      "food_organics_precision": 0.8636,
+      "food_organics_recall": 0.9194,
+      "food_organics_f1": 0.8906,
+      "per_class": {
+        "Cardboard": {
+          "precision": 0.6974,
+          "recall": 0.7681,
+          "f1_score": 0.731,
+          "support": 69
+        },
+        "Food Organics": {
+          "precision": 0.8636,
+          "recall": 0.9194,
+          "f1_score": 0.8906,
+          "support": 62
+        },
+        "Glass": {
+          "precision": 0.8167,
+          "recall": 0.7778,
+          "f1_score": 0.7967,
+          "support": 63
+        },
+        "Metal": {
+          "precision": 0.8361,
+          "recall": 0.8644,
+          "f1_score": 0.85,
+          "support": 118
+        },
+        "Miscellaneous Trash": {
+          "precision": 0.7105,
+          "recall": 0.7297,
+          "f1_score": 0.72,
+          "support": 74
+        },
+        "Paper": {
+          "precision": 0.8806,
+          "recall": 0.7867,
+          "f1_score": 0.831,
+          "support": 75
+        },
+        "Plastic": {
+          "precision": 0.8394,
+          "recall": 0.8333,
+          "f1_score": 0.8364,
+          "support": 138
+        },
+        "Textile Trash": {
+          "precision": 0.814,
+          "recall": 0.7292,
+          "f1_score": 0.7692,
+          "support": 48
+        },
+        "Vegetation": {
+          "precision": 0.9385,
+          "recall": 0.9385,
+          "f1_score": 0.9385,
+          "support": 65
+        }
+      },
+      "experiment": "L2 (1e-4)",
+      "epochs_run": 20,
+      "final_train_acc": 0.9994,
+      "best_val_loss": 0.6551,
+      "train_time_sec": 12.94
+    },
+    {
+      "val_accuracy": 0.8048,
+      "val_macro_precision": 0.8017,
+      "val_macro_recall": 0.8107,
+      "val_macro_f1": 0.8037,
+      "val_weighted_f1": 0.804,
+      "food_organics_precision": 0.8657,
+      "food_organics_recall": 0.9355,
+      "food_organics_f1": 0.8992,
+      "per_class": {
+        "Cardboard": {
+          "precision": 0.8182,
+          "recall": 0.6522,
+          "f1_score": 0.7258,
+          "support": 69
+        },
+        "Food Organics": {
+          "precision": 0.8657,
+          "recall": 0.9355,
+          "f1_score": 0.8992,
+          "support": 62
+        },
+        "Glass": {
+          "precision": 0.7647,
+          "recall": 0.8254,
+          "f1_score": 0.7939,
+          "support": 63
+        },
+        "Metal": {
+          "precision": 0.8016,
+          "recall": 0.8559,
+          "f1_score": 0.8279,
+          "support": 118
+        },
+        "Miscellaneous Trash": {
+          "precision": 0.6533,
+          "recall": 0.6622,
+          "f1_score": 0.6577,
+          "support": 74
+        },
+        "Paper": {
+          "precision": 0.7778,
+          "recall": 0.84,
+          "f1_score": 0.8077,
+          "support": 75
+        },
+        "Plastic": {
+          "precision": 0.8667,
+          "recall": 0.7536,
+          "f1_score": 0.8062,
+          "support": 138
+        },
+        "Textile Trash": {
+          "precision": 0.7143,
+          "recall": 0.8333,
+          "f1_score": 0.7692,
+          "support": 48
+        },
+        "Vegetation": {
+          "precision": 0.9531,
+          "recall": 0.9385,
+          "f1_score": 0.9457,
+          "support": 65
+        }
+      },
+      "experiment": "Dropout (0.4)",
+      "epochs_run": 20,
+      "final_train_acc": 0.9796,
+      "best_val_loss": 0.5912,
+      "train_time_sec": 13.82
+    },
+    {
+      "val_accuracy": 0.7907,
+      "val_macro_precision": 0.8037,
+      "val_macro_recall": 0.7921,
+      "val_macro_f1": 0.7953,
+      "val_weighted_f1": 0.7921,
+      "food_organics_precision": 0.7945,
+      "food_organics_recall": 0.9355,
+      "food_organics_f1": 0.8593,
+      "per_class": {
+        "Cardboard": {
+          "precision": 0.7183,
+          "recall": 0.7391,
+          "f1_score": 0.7286,
+          "support": 69
+        },
+        "Food Organics": {
+          "precision": 0.7945,
+          "recall": 0.9355,
+          "f1_score": 0.8593,
+          "support": 62
+        },
+        "Glass": {
+          "precision": 0.746,
+          "recall": 0.746,
+          "f1_score": 0.746,
+          "support": 63
+        },
+        "Metal": {
+          "precision": 0.8083,
+          "recall": 0.822,
+          "f1_score": 0.8151,
+          "support": 118
+        },
+        "Miscellaneous Trash": {
+          "precision": 0.6235,
+          "recall": 0.7162,
+          "f1_score": 0.6667,
+          "support": 74
+        },
+        "Paper": {
+          "precision": 0.9231,
+          "recall": 0.8,
+          "f1_score": 0.8571,
+          "support": 75
+        },
+        "Plastic": {
+          "precision": 0.7647,
+          "recall": 0.7536,
+          "f1_score": 0.7591,
+          "support": 138
+        },
+        "Textile Trash": {
+          "precision": 0.8718,
+          "recall": 0.7083,
+          "f1_score": 0.7816,
+          "support": 48
+        },
+        "Vegetation": {
+          "precision": 0.9833,
+          "recall": 0.9077,
+          "f1_score": 0.944,
+          "support": 65
+        }
+      },
+      "experiment": "L2 (1e-4) + Dropout (0.3) + EarlyStop",
+      "epochs_run": 9,
+      "final_train_acc": 0.9742,
+      "best_val_loss": 0.6637,
+      "train_time_sec": 7.38
+    }
+  ]
+}

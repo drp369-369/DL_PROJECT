@@ -118,6 +118,65 @@ def convert_to_tflite_float16(
     return output_path
 
 
+def convert_to_tflite_full_int8(
+    model: tf.keras.Model,
+    output_path: Path,
+    train_manifest_path: Path,
+    num_calibration_samples: int = 100,
+    preprocess_mode: str = "mobilenet_v2",
+) -> Tuple[Path, Dict[str, Any]]:
+    """Convert Keras model to Full-Integer INT8 TFLite (INT8 weights, activations, and I/O).
+
+    Calibrates activation ranges strictly from train_manifest_path (never val/test).
+    Returns the output path and verified tensor quantization metadata.
+    """
+    logger.info(
+        "Converting model to Full-Integer INT8 TFLite using %d train samples...",
+        num_calibration_samples,
+    )
+    rep_ds = build_representative_dataset_generator(
+        train_manifest_path=train_manifest_path,
+        num_samples=num_calibration_samples,
+        preprocess_mode=preprocess_mode,
+    )
+    converter = tf.lite.TFLiteConverter.from_keras_model(model)
+    converter.optimizations = [tf.lite.Optimize.DEFAULT]
+    converter.representative_dataset = rep_ds
+    converter.target_spec.supported_ops = [tf.lite.OpsSet.TFLITE_BUILTINS_INT8]
+    converter.inference_input_type = tf.int8
+    converter.inference_output_type = tf.int8
+
+    tflite_model = converter.convert()
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(output_path, "wb") as f:
+        f.write(tflite_model)
+
+    # Verify integer input/output tensors and quantization params
+    interpreter = tf.lite.Interpreter(model_path=str(output_path))
+    interpreter.allocate_tensors()
+    in_det = interpreter.get_input_details()[0]
+    out_det = interpreter.get_output_details()[0]
+    op_names = sorted({op.get("op_name", "") for op in interpreter._get_ops_details()})
+
+    quant_info = {
+        "file_size_mb": round(output_path.stat().st_size / (1024 * 1024), 2),
+        "input_dtype": str(in_det["dtype"]),
+        "input_quantization": [float(in_det["quantization"][0]), int(in_det["quantization"][1])],
+        "output_dtype": str(out_det["dtype"]),
+        "output_quantization": [float(out_det["quantization"][0]), int(out_det["quantization"][1])],
+        "builtin_ops_count": len(op_names),
+        "builtin_ops_sample": op_names[:15],
+    }
+    logger.info(
+        "Saved Full-Integer INT8 TFLite to %s (%.2f MB, in=%s, out=%s)",
+        output_path,
+        quant_info["file_size_mb"],
+        quant_info["input_dtype"],
+        quant_info["output_dtype"],
+    )
+    return output_path, quant_info
+
+
 def evaluate_tflite_on_manifest(
     tflite_path: Path,
     manifest_path: Path,
@@ -166,6 +225,9 @@ def evaluate_tflite_on_manifest(
     p_macro, r_macro, f1_macro, _ = precision_recall_fscore_support(
         y_true_arr, y_pred_arr, average="macro", zero_division=0
     )
+    _, r_cls, _, _ = precision_recall_fscore_support(
+        y_true_arr, y_pred_arr, labels=list(range(9)), zero_division=0
+    )
 
     return {
         "model_name": tflite_path.stem,
@@ -176,6 +238,7 @@ def evaluate_tflite_on_manifest(
         "macro_precision": round(float(p_macro), 4),
         "macro_recall": round(float(r_macro), 4),
         "macro_f1": round(float(f1_macro), 4),
+        "food_organics_recall": round(float(r_cls[1]), 4),
     }
 
 
