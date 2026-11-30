@@ -5,7 +5,14 @@ Interactive Streamlit web interface integrating deep learning inference,
 Grad-CAM explainability, model comparison benchmarks, and intelligent recycling guidance.
 """
 
+import sys
+from pathlib import Path
+
 import streamlit as st
+
+_SRC_DIR = str(Path(__file__).resolve().parent / "src")
+if _SRC_DIR not in sys.path:
+    sys.path.insert(0, _SRC_DIR)
 
 from ecolens.app.components import (
     apply_custom_styles,

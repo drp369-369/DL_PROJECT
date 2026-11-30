@@ -70,6 +70,9 @@ artifacts/.keras/
 *.keras
 *.h5
 *.tflite
+!artifacts/experiments/exp_mobilenet_extended/model.keras
+!artifacts/experiments/exp_mobilenet_extended/model_fp16.tflite
+!artifacts/experiments/exp_mobilenet_extended/model_full_int8.tflite
 artifacts/models/*
 !artifacts/models/.gitkeep
 saved_models/*
