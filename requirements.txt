@@ -9,7 +9,8 @@
 tensorflow>=2.11.0,<2.16.0; python_version < "3.12"
 tensorflow>=2.16.0; python_version >= "3.12"
 tensorflow-intel>=2.11.0,<2.16.0; sys_platform == "win32" and python_version < "3.12"
-numpy>=1.23.0,<2.0.0
+numpy>=1.23.0,<2.0.0; python_version < "3.12"
+numpy>=1.26.0; python_version >= "3.12"
 scipy>=1.10.0
 scikit-learn>=1.2.0
 pandas>=1.5.0
