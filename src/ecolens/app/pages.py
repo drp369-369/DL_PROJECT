@@ -25,6 +25,7 @@ from ecolens.app.recommendations import (
     CANONICAL_CLASSES,
     DEFAULT_DISCLAIMER,
     RECYCLING_KNOWLEDGE_BASE,
+    SUPPORTED_REGIONS,
     get_recommendation,
 )
 from ecolens.app.visualization import (
@@ -34,6 +35,7 @@ from ecolens.app.visualization import (
     plot_top_k_horizontal,
 )
 from ecolens.explainability.gradcam import GradCAMExplainer
+from ecolens.explainability.shap_demo import compute_spatial_shap
 from ecolens.inference.predict import WastePredictor
 from ecolens.utils.paths import (
     ARTIFACTS_MODELS_DIR,
@@ -234,27 +236,45 @@ def render_classification_page() -> None:
         c_mod, c_conf = st.columns([2, 1])
         with c_mod:
             model_options = {
-                "MobileNetV2 Transfer Learning (Keras) [Recommended]": "artifacts/models/mobilenetv2_best.keras",
-                "Custom CNN Baseline (Keras)": "artifacts/models/custom_cnn_best.keras",
-                "MobileNetV2 TFLite (Float16 Edge Model)": "artifacts/models/mobilenetv2_float16.tflite",
-                "MobileNetV2 TFLite (Dynamic INT8 Edge Model)": "artifacts/models/mobilenetv2_dynamic_range.tflite",
-                "MobileNetV2 TFLite (FP32 Baseline)": "artifacts/models/mobilenetv2_fp32.tflite",
+                "EcoLens 2.0 MobileNetV2 (Optimized Keras) [Recommended]": "artifacts/experiments/exp_mobilenet_extended/model.keras",
+                "EcoLens 2.0 MobileNetV2 TFLite (Float16 Edge)": "artifacts/experiments/exp_mobilenet_extended/model_fp16.tflite",
+                "EcoLens 2.0 MobileNetV2 TFLite (Full-Integer INT8)": "artifacts/experiments/exp_mobilenet_extended/model_full_int8.tflite",
+                "Baseline MobileNetV2 (Original Phase 3 Keras)": "artifacts/models/mobilenetv2_best.keras",
+                "Baseline Custom CNN (Original Phase 2 Keras)": "artifacts/models/custom_cnn_best.keras",
+                "Baseline MobileNetV2 TFLite (Float16 Edge)": "artifacts/models/mobilenetv2_float16.tflite",
+                "Baseline MobileNetV2 TFLite (Dynamic INT8 Edge)": "artifacts/models/mobilenetv2_dynamic_range.tflite",
             }
+            available_options = {
+                k: v for k, v in model_options.items() if (PROJECT_ROOT / v).is_file()
+            } or model_options
             selected_model_name = st.selectbox(
                 "Active Classification Model:",
-                list(model_options.keys()),
+                list(available_options.keys()),
                 index=0,
             )
-            selected_model_path = model_options[selected_model_name]
+            selected_model_path = available_options[selected_model_name]
 
         with c_conf:
             top_k_val = st.slider("Top Predictions to Display:", min_value=1, max_value=5, value=3)
+            conf_threshold = st.slider(
+                "Low-Confidence Warning Threshold:",
+                min_value=0.30,
+                max_value=0.85,
+                value=0.60,
+                step=0.05,
+                help="Empirically calibrated on val_manifest.csv: >= 0.60 yields 80.9% validation accuracy.",
+            )
+            selected_region = st.selectbox("Regional Recycling Context:", SUPPORTED_REGIONS, index=0)
 
-    # Input method selection: Upload vs Pre-loaded Sample
+    # Input method selection: Upload vs Camera vs Pre-loaded Sample
     st.markdown("#### 1. Input Image Selection")
     input_source = st.radio(
         "Choose image input source:",
-        ["📁 Upload Your Own Image (JPG / PNG)", "🧪 Select a RealWaste Benchmark Sample"],
+        [
+            "📁 Upload Your Own Image (JPG / PNG)",
+            "📷 Live Camera Capture",
+            "🧪 Select a RealWaste Benchmark Sample",
+        ],
         horizontal=True,
     )
 
@@ -274,6 +294,15 @@ def render_classification_page() -> None:
             else:
                 pil_image = validated_img
                 input_description = f"User Upload: {uploaded_file.name} ({pil_image.width}x{pil_image.height})"
+    elif input_source == "📷 Live Camera Capture":
+        camera_file = st.camera_input("Capture a photograph of a waste item:")
+        if camera_file is not None:
+            is_valid, validated_img, err_msg = validate_uploaded_image(camera_file)
+            if not is_valid:
+                st.error(f"⚠️ Validation Error: {err_msg}")
+            else:
+                pil_image = validated_img
+                input_description = f"Camera Capture ({pil_image.width}x{pil_image.height})"
     else:
         sample_choice = st.selectbox(
             "Choose a held-out test sample from the RealWaste dataset:",
@@ -289,7 +318,7 @@ def render_classification_page() -> None:
             st.warning(f"Sample image not found at: {sample_rel_path}")
 
     if pil_image is None:
-        st.info("👆 Please upload an image or choose a benchmark sample above to begin classification.")
+        st.info("👆 Please upload an image, capture via camera, or choose a benchmark sample above to begin classification.")
         return
 
     # Image Preview & Inference Execution
@@ -308,7 +337,12 @@ def render_classification_page() -> None:
     confidence = pred_result["confidence"]
     top_k_predictions = pred_result["top_k_predictions"]
     all_probs = pred_result["all_probabilities"]
-    rec_info = get_recommendation(predicted_label, confidence=confidence)
+    rec_info = get_recommendation(
+        predicted_label,
+        confidence=confidence,
+        region=selected_region,
+        confidence_threshold=conf_threshold,
+    )
 
     with col_pred:
         # Confidence color coding
@@ -412,6 +446,11 @@ def render_classification_page() -> None:
             unsafe_allow_html=True,
         )
 
+    st.info(
+        f"**🌍 Regional Guidance ({rec_info['region']}):** {rec_info['regional_stream']}\n\n"
+        f"{rec_info['regional_overview']}\n\n"
+        f"*Source / Reference:* {rec_info['regional_reference']}"
+    )
     st.caption(f"📌 **Disclaimer:** {rec_info['disclaimer']}")
 
     st.markdown("---")
@@ -486,6 +525,47 @@ def render_classification_page() -> None:
                         )
                 except Exception as ex:
                     st.warning(f"Grad-CAM generation encountered a non-fatal error: {ex}")
+
+    # Optional Spatial Kernel-SHAP Demonstration
+    with st.expander("🧩 Practical SHAP Explanation Demo (Spatial Patch Attribution)"):
+        st.caption(
+            "Estimates 4×4 spatial patch Shapley values using Kernel-SHAP weighted regression. "
+            "Visual attributions (Grad-CAM and SHAP) are approximate and do not prove correctness."
+        )
+        if st.button("Run Spatial Kernel-SHAP (~1s)"):
+            import matplotlib.pyplot as plt
+            resized_rgb = np.array(pil_image.resize((224, 224)), dtype=np.uint8)
+
+            def _batch_probs_fn(batch_rgb: np.ndarray) -> np.ndarray:
+                out = []
+                for im in batch_rgb:
+                    res = predictor.predict(Image.fromarray(im.astype(np.uint8)), top_k=1)
+                    probs_map = res["all_probabilities"]
+                    out.append([probs_map[c] for c in CANONICAL_CLASSES])
+                return np.array(out, dtype=np.float32)
+
+            with st.spinner("Computing 64-coalition Spatial Kernel-SHAP..."):
+                shap_res = compute_spatial_shap(
+                    resized_rgb,
+                    _batch_probs_fn,
+                    target_class_idx=CANONICAL_CLASSES.index(predicted_label)
+                    if predicted_label in CANONICAL_CLASSES
+                    else 0,
+                    grid_size=4,
+                    num_samples=64,
+                )
+            fig_s, (ax1, ax2) = plt.subplots(1, 2, figsize=(9, 4), dpi=150)
+            ax1.imshow(resized_rgb)
+            ax1.set_title("Input (224×224)")
+            ax1.axis("off")
+            vmax = max(float(np.max(np.abs(shap_res["shap_map"]))), 1e-4)
+            im_h = ax2.imshow(shap_res["shap_map"], cmap="coolwarm", vmin=-vmax, vmax=vmax)
+            ax2.imshow(resized_rgb, alpha=0.35)
+            ax2.set_title(f"SHAP Patch Attribution ({predicted_label})")
+            ax2.axis("off")
+            fig_s.colorbar(im_h, ax=ax2, fraction=0.046, pad=0.04)
+            st.pyplot(fig_s)
+            plt.close(fig_s)
 
     # Export / Download Section
     st.markdown("---")
@@ -610,17 +690,17 @@ def render_comparison_page() -> None:
 
     st.dataframe(pd.DataFrame(per_class_rows), use_container_width=True)
 
-    # Food Organics Deep-Dive Callout
+    # Food Organics Deep-Dive Callout (verified against mobilenetv2_test_metrics.json)
     st.markdown(
         """
         <div class="limitation-box">
-            <h4 style="margin-top:0; color:#b71c1c;">⚠️ Critical Audit Finding: Food Organics Recall Deficit</h4>
+            <h4 style="margin-top:0; color:#b71c1c;">⚠️ Baseline Audit Finding: Food Organics Recall Deficit (Resolved in 2.0)</h4>
             <p>
-                MobileNetV2 achieves <strong>1.0000 Precision</strong> but only <strong>0.0328 Recall</strong> (3.28%) on <code>Food Organics</code>. 
-                Out of 61 true food samples, only 2 were correctly classified; 45 were misclassified as <code>Vegetation</code> 
-                and 13 as <code>Miscellaneous Trash</code>. This occurs because the RealWaste dataset presents food scraps 
-                with high organic textural overlap against garden cuttings, and many food samples are pictured inside plastic/paper 
-                packaging. In contrast, <code>Cardboard</code> (F1: 0.7431) and <code>Glass</code> (F1: 0.6970) exhibit high discriminatory accuracy.
+                The original 6-epoch MobileNetV2 baseline achieved <strong>1.0000 Precision</strong> but only <strong>0.0328 Recall</strong> (3.28%) on <code>Food Organics</code>. 
+                Out of 61 true food samples in the held-out test set, only 2 were correctly classified; 33 were misclassified as <code>Miscellaneous Trash</code>, 
+                25 as <code>Vegetation</code>, and 1 as <code>Plastic</code>. In contrast, <code>Cardboard</code> (F1: 0.7227) and <code>Paper</code> (F1: 0.7097) achieved stronger accuracy.
+                In <strong>EcoLens 2.0</strong> (<code>exp_mobilenet_extended</code>), resolving the 6-epoch undertraining raised test accuracy from <strong>61.85% to 71.67%</strong>, 
+                Macro F1 from <strong>0.5826 to 0.6949</strong>, and <code>Food Organics</code> recall from <strong>3.28% to 34.43%</strong> (21/61, F1: 0.5000).
             </p>
         </div>
         """,
@@ -789,4 +869,17 @@ def render_transparency_page() -> None:
     )
 
     render_limitation_callout()
+
+
+def render_syllabus_page() -> None:
+    """Render the CS3202 Deep Learning Syllabus Coverage page."""
+    render_header(
+        title="CS3202 Deep Learning Syllabus Mapping",
+        subtitle="Mapping Modules 1–5 to EcoLens AI 2.0 implementations, experiments, and conceptual references",
+    )
+    syllabus_path = PROJECT_ROOT / "docs" / "optimization" / "syllabus_coverage.md"
+    if syllabus_path.is_file():
+        st.markdown(syllabus_path.read_text(encoding="utf-8"))
+    else:
+        st.warning("Syllabus documentation not found at docs/optimization/syllabus_coverage.md.")
 

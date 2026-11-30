@@ -15,6 +15,7 @@ from ecolens.app.pages import (
     render_classification_page,
     render_comparison_page,
     render_home_page,
+    render_syllabus_page,
     render_transparency_page,
 )
 
@@ -57,6 +58,7 @@ def main() -> None:
                 "♻️ Waste Classification & Assistant",
                 "📊 Model Comparison & Benchmarks",
                 "📜 Transparency & Model Card",
+                "📚 CS3202 Syllabus & Architecture",
             ],
             index=1,  # Default directly to the interactive classification page
         )
@@ -109,6 +111,8 @@ def main() -> None:
         render_comparison_page()
     elif page_choice == "📜 Transparency & Model Card":
         render_transparency_page()
+    elif page_choice == "📚 CS3202 Syllabus & Architecture":
+        render_syllabus_page()
 
     # Footer
     render_footer()
